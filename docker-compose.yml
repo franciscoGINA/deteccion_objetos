@@ -2,7 +2,10 @@
 services:
   app:
     build: .
+    container_name: deteccion_objetos
     ports:
       - "5000:5000"
     volumes:
-      - .:/app  
+      - ./database.db:/app/database.db
+    restart: unless-stopped
+
